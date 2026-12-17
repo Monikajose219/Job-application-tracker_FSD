@@ -1,0 +1,56 @@
+
+{% extends 'jobs/base.html' %}
+
+{% block title %}Job Application | JobTrack{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 mx-auto"
+     style="max-width: 700px;">
+
+    <h2 class="page-title mb-2">
+
+        {% if form.instance.pk %}
+            <i class="bi bi-pencil-square"></i>
+            Edit Job Application
+        {% else %}
+            <i class="bi bi-plus-circle"></i>
+            Add Job Application
+        {% endif %}
+
+    </h2>
+
+    <p class="text-muted mb-4">
+        Enter your job application details below.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="d-flex gap-2 mt-4">
+
+            <button type="submit"
+                    class="btn btn-primary">
+
+                <i class="bi bi-check-circle"></i>
+                Save Application
+
+            </button>
+
+            <a href="{% url 'dashboard' %}"
+               class="btn btn-outline-secondary">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
